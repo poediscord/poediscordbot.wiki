@@ -1,0 +1,30 @@
+# Setup
+The recommended setup is using docker:
+
+1. Install docker & docker-compose
+2. Clone the repository
+3. Goto `./instance` and copy `config.example.py` to `config.py`
+4. Open `config.py`, create a token as described in https://www.writebots.com/discord-bot-token/ and enter it:
+```python
+...
+# expected format: `token = 'supersecrettoken'`
+token = 'supersecrettoken'
+...
+```
+5. Run `docker-compose up` (you can detach via `-d` argument)
+6. Verify that the docker container is running via `docker ps`
+```
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+63198779dcf7        poediscordbot_bot   "pypy3 main.py"     7 minutes ago       Up 6 minutes                            pobdiscord
+```
+7. Finished, your bot should be online and ready to go. Feel free to checkout the config file and adapt it to your needs. Afterwards you will have to rebuild with `docker-compose up --build`.
+
+# Obtaining logs
+- Simply view log content:
+```
+> docker exec -it pobdiscord cat discord_pob.log
+2019-12-03 - 17:37:40 discord_pob  INFO     Starting pob discord bot...
+2019-12-03 - 17:37:43 discord_pob  INFO     Logged in: uname=pob-discord, id=418777295713730570
+```
+- Follow the logs with `docker exec -it pobdiscord tail -f discord_pob.log`
+- Copy logs with `docker cp pobdiscord:/app/discord_pob.log discord_pob.log`
