@@ -1,6 +1,8 @@
 # Setup
-The recommended setup is using docker:
 
+
+## Docker
+The recommended setup is using docker:
 1. Install docker & docker-compose
 2. Clone the repository
 3. Goto `./instance` and copy `config.example.py` to `config.py`
@@ -19,7 +21,17 @@ CONTAINER ID        IMAGE               COMMAND             CREATED             
 ```
 7. Finished, your bot should be online and ready to go. Feel free to checkout the config file and adapt it to your needs. Afterwards you will have to rebuild with `docker-compose up --build`.
 
-Alternative Setup
+### Obtaining logs
+- Simply view log content:
+```
+> docker exec -it pobdiscord cat discord_pob.log
+2019-12-03 - 17:37:40 discord_pob  INFO     Starting pob discord bot...
+2019-12-03 - 17:37:43 discord_pob  INFO     Logged in: uname=pob-discord, id=418777295713730570
+```
+- Follow the logs with `docker exec -it pobdiscord tail -f discord_pob.log`
+- Copy logs with `docker cp pobdiscord:/app/discord_pob.log discord_pob.log`
+
+# Classic Setup
 1. Install Python 3.7+ & Pip3 (`python3.7 -m pip install -r requirements.txt`)
 2. go to the bot directory and install requirements: `pip3 install -r requirements.txt`
 3. see step 3. & 4. above
@@ -40,13 +52,4 @@ autorestart=true
 ```
 3. supervisorctl reread
 4. supervisorctl update
-
-# Obtaining logs
-- Simply view log content:
-```
-> docker exec -it pobdiscord cat discord_pob.log
-2019-12-03 - 17:37:40 discord_pob  INFO     Starting pob discord bot...
-2019-12-03 - 17:37:43 discord_pob  INFO     Logged in: uname=pob-discord, id=418777295713730570
-```
-- Follow the logs with `docker exec -it pobdiscord tail -f discord_pob.log`
-- Copy logs with `docker cp pobdiscord:/app/discord_pob.log discord_pob.log`
+5. Log is in the application directory under `discord_pob.log`
