@@ -26,6 +26,21 @@ Alternative Setup
 4. `python3.7 main.py`
 5. bot should start up
 
+Optional use of supervisord
+1. install via package manager
+2. add custom entry `sudo vi /etc/supervisor/conf.d/discord-pob.conf`, for me it was:
+```config
+[program:discord-pob]
+command=python3.7 main.py
+directory=/home/anon/poediscordbot/
+priority=900
+user=anon
+autostart=true
+autorestart=true
+```
+3. supervisorctl reread
+4. supervisorctl update
+
 # Obtaining logs
 - Simply view log content:
 ```
