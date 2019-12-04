@@ -20,7 +20,7 @@ CONTAINER ID        IMAGE               COMMAND             CREATED             
 7. Finished, your bot should be online and ready to go. Feel free to checkout the config file and adapt it to your needs. Afterwards you will have to rebuild with `docker-compose up --build`.
 
 Alternative Setup
-1. Install Python 3.7+ & Pip3 (python3.7 -m pip install -r requirements.txt)
+1. Install Python 3.7+ & Pip3 (`python3.7 -m pip install -r requirements.txt`)
 2. go to the bot directory and install requirements: `pip3 install -r requirements.txt`
 3. see step 3. & 4. above
 4. `python3.7 main.py`
