@@ -5,7 +5,7 @@
 The recommended setup is using docker:
 1. Install docker & docker-compose
 2. Clone the repository
-3. Goto `./instance` and copy `config.example.py` to `config.py`
+3. Go to the `instance` folder and copy `config.example.py` and paste it as `config.py` in the same folder.
 4. Open `config.py`, create a token as described in https://www.writebots.com/discord-bot-token/ and enter it:
 ```python
 ...
