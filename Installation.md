@@ -54,7 +54,7 @@ autorestart=true
 4. supervisorctl update
 5. Log is in the application directory under `discord_pob.log`
 
-## Known Issues
+## Known Issues / FAQ
 ### Bot does start up but says: `ImportError: cannot import name 'config'`
 Make sure you put the `config.py` file in the instance folder, the folder should look like this:
   ```bash
@@ -66,3 +66,5 @@ $ ll poediscordbot/instance/
   -rw-r--r-- 1 pi pi 1294 May 22 10:52 config.py
   drwxr-xr-x 2 pi pi 4096 May 22 11:05 __pycache__/
   ```
+### I Changed the config but nothing happens (in docker)
+Make sure to rebuild the docker container `docker-compose up --build` or `docker-compose down` followed by `docker-compose up`
