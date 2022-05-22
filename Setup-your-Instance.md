@@ -1,4 +1,4 @@
-After installing the bot there's a few settings you should adapt in your `config.py` file in the instance folder as well:
+After installing the bot there's a few settings you should adapt in your `config.py` file in the instance folder as well. Remember to restart the bot or rebuild it if you use the docker container (`docker-compose up -d --build`).
 
 ## Setup the owners:
 Replace my name in the owners section:
