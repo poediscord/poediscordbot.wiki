@@ -17,7 +17,7 @@ owners = ['Admin#0001', 'Admin#0002']
 ```
 
 ## Setup "Active" channels
-Any channels in this list will automatically have the bot parsing all messages looking for pastebin, poe.ninja or pobbin links, be sure to check channel names:
+Any channels in this list will automatically have the bot parsing all messages looking for pastebin, poe.ninja or pobbin links, be sure to check channel names. Also remember to give the bots the roles to see the channels.
 
 ```py
 # reacts to pastebin posts with pob info in these channels
